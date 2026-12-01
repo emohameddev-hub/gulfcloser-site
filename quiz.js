@@ -66,6 +66,10 @@
   ];
 
   var total=Q.length, step=0, ans={}, busy=false;
+  // Anti-spam: a real person takes several seconds to answer 8 questions and type a name and email
+  var FORM_KEY="gc-quiz-7k2v";   // must match the filter in the Make scenario
+  var MIN_MS=6000;               // faster than this from first answer to submit = treated as a bot
+  var startedAt=0;
   var app=document.getElementById("app"), count=document.getElementById("count"), back=document.getElementById("back"),
       steps=document.getElementById("steps"), panel=document.getElementById("quiz-form");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -172,6 +176,12 @@
     cl.appendChild(a); cl.appendChild(document.createTextNode("."));
     row.appendChild(cb); row.appendChild(cl);
 
+    // Honeypot: hidden from people (and screen readers); bots that fill every field give themselves away
+    var hpWrap=el("div","hp"); hpWrap.setAttribute("aria-hidden","true");
+    var hp=el("input"); hp.type="text"; hp.name="website"; hp.id="website"; hp.tabIndex=-1; hp.autocomplete="off";
+    var hpl=el("label","","Website (leave empty)"); hpl.htmlFor="website";
+    hpWrap.appendChild(hpl); hpWrap.appendChild(hp); box.appendChild(hpWrap);
+
     var e=el("p","err"); e.id="contact-err"; e.setAttribute("role","alert");
     [fn,em,cb].forEach(function(x){x.setAttribute("aria-describedby","contact-err");});
     var b=el("button","btn btn-block"); b.type="button"; b.setAttribute("data-tf-element-role","submit"); b.appendChild(el("span","btn-label","Get my results"));
@@ -181,7 +191,7 @@
       if(!name){showErr(e,fn,"Enter your first name."); return;}
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){showErr(e,em,"Enter a valid email address, like name@example.com."); return;}
       if(!cb.checked){showErr(e,cb,"Check the box to agree before continuing."); return;}
-      ans.name=name; ans.email=mail; submit(b);
+      ans.name=name; ans.email=mail; ans.hp=hp.value; submit(b);
     });
     var sec=el("div","secure"); sec.appendChild(svg(IC.lock)); sec.appendChild(el("span","","Your information is kept private"));
     [f1,f2,row,e,b,sec].forEach(function(n){box.appendChild(n);});
@@ -205,18 +215,23 @@
       answers:{situ:ans.situ,close:ans.close,type:ans.type,age:ans.age,cover:ans.cover,agent:ans.agent},
       consent:{given:true,text:"Agreed to emails and offers from "+CONFIG.brand+" and marketing partners",timestamp:new Date().toISOString(),page:location.href},
       utm:utm(),
-      trustedform_cert:(document.querySelector('input[name="xxTrustedFormCertUrl"]')||{}).value||""
+      trustedform_cert:(document.querySelector('input[name="xxTrustedFormCertUrl"]')||{}).value||"",
+      form_key:FORM_KEY
     };
+    var elapsed = startedAt ? Date.now()-startedAt : 0;
+    var looksLikeBot = !!ans.hp || elapsed < MIN_MS;
     var finished=false;
     var done=function(){
       if(finished)return; finished=true;
-      track("generate_lead",{segment:seg, situation:ans.situ||"", close_timeframe:ans.close||""});
+      if(looksLikeBot) track("bot_blocked");
+      else track("generate_lead",{segment:seg, situation:ans.situ||"", close_timeframe:ans.close||""});
       // Hand the first name to the thank-you page (same tab only; nothing is stored long-term)
       try{sessionStorage.setItem("gc_lead",JSON.stringify({name:ans.name,seg:seg}));}catch(x){}
       if(THANK_YOU_URL){ location.href=THANK_YOU_URL; }
       else { step=total; progress(); result(seg); }
     };
-    if(CONFIG.endpoint){
+    // Bots see the normal thank-you message, but nothing is sent to Make or MailerLite
+    if(CONFIG.endpoint && !looksLikeBot){
       try{fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).then(done,done);}catch(x){done();}
       setTimeout(done,10000); // never leave the visitor stuck if the webhook hangs
     } else {done();}
@@ -252,7 +267,7 @@
   }
 
   function next(){
-    if(step===0) track("quiz_start");
+    if(step===0){ startedAt=Date.now(); track("quiz_start"); }
     step++;
     if(step<total){ track("quiz_step",{step:step+1}); render(true); }
   }

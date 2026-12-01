@@ -414,3 +414,6 @@ article.legal .box+p{margin-top:12px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Anti-spam honeypot: off-screen for people, still "visible" to simple bots */
+.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}

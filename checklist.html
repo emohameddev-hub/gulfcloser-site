@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florida Home Warranty Checklist | GulfCloser</title>
+<meta name="description" content="A free, interactive checklist for comparing home warranty plans before you close on a Florida home. Tick items off, then print or save as PDF.">
+<meta name="theme-color" content="#0F2D52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23fff'/%3E%3Cpath d='M5 21L22 6l17 15M10 18v19h24V18' fill='none' stroke='%230F2D52' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='17' y='21' width='10' height='10' rx='1' fill='%230F7F52'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="GulfCloser home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 21L22 6l17 15M10 18v19h24V18M31 9v6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="21" width="10" height="10" rx="1" fill="#0F7F52"/><path d="M22 21v10M17 26h10" stroke="#fff" stroke-width="1.6"/></svg>
+      <span class="brand-text"><span class="brand-name">Gulf<b>Closer</b></span><span class="brand-tag">Florida closings, made simpler.</span></span>
+    </a>
+    <a href="index.html#quiz" class="btn btn-navy no-print">Take the quiz</a>
+  </div>
+</header>
+
+<main id="main" class="cl-main">
+  <div class="container cl-wrap">
+    <div class="cl-head">
+      <p class="eyebrow">Free closing checklist</p>
+      <h1>Your Florida home warranty checklist</h1>
+      <p class="cl-lead">Tick each item as you compare plans. Your progress is saved on this device, so you can come back any time.</p>
+
+      <div class="cl-progress" aria-live="polite">
+        <div class="cl-progress-top">
+          <span id="cl-count">0 of 0 done</span>
+          <span id="cl-pct">0%</span>
+        </div>
+        <div class="cl-bar" role="progressbar" aria-labelledby="cl-count" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cl-bar"><i id="cl-fill"></i></div>
+      </div>
+
+      <div class="cl-actions no-print">
+        <button type="button" class="btn" id="cl-print">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+          Print or save as PDF
+        </button>
+        <button type="button" class="btn btn-outline" id="cl-reset">Clear all</button>
+      </div>
+    </div>
+
+    <form class="cl-list" id="cl-form" onsubmit="return false">
+      <fieldset class="cl-section c1">
+        <legend><span class="n">1</span>What you want covered</legend>
+        <label><input type="checkbox" name="ac"><span>Air conditioning and heating</span></label>
+        <label><input type="checkbox" name="plumbing"><span>Plumbing, electrical and the water heater</span></label>
+        <label><input type="checkbox" name="appliances"><span>Kitchen appliances, washer and dryer</span></label>
+        <label><input type="checkbox" name="addons"><span>Add-ons you may need, such as pool or spa equipment</span></label>
+      </fieldset>
+
+      <fieldset class="cl-section c2">
+        <legend><span class="n">2</span>What it really costs</legend>
+        <label><input type="checkbox" name="price"><span>The plan price, yearly or monthly</span></label>
+        <label><input type="checkbox" name="fee"><span>The service call fee you pay for each repair visit</span></label>
+        <label><input type="checkbox" name="limits"><span>Coverage limits per item and per year</span></label>
+      </fieldset>
+
+      <fieldset class="cl-section c3">
+        <legend><span class="n">3</span>The fine print</legend>
+        <label><input type="checkbox" name="preexisting"><span>How the plan handles pre-existing conditions</span></label>
+        <label><input type="checkbox" name="waiting"><span>Any waiting period before coverage starts</span></label>
+        <label><input type="checkbox" name="exclusions"><span>Exclusions such as code upgrades, permits or improper installation</span></label>
+        <label><input type="checkbox" name="cancel"><span>Cancellation terms, and whether the plan transfers to a new owner</span></label>
+      </fieldset>
+
+      <fieldset class="cl-section c4">
+        <legend><span class="n">4</span>At closing</legend>
+        <label><input type="checkbox" name="seller-pays"><span><strong>Buying:</strong> ask your agent whether the seller will pay for a plan</span></label>
+        <label><input type="checkbox" name="inspection"><span><strong>Buying:</strong> check what your inspection report flagged</span></label>
+        <label><input type="checkbox" name="listing"><span><strong>Selling:</strong> ask whether a plan can cover the home while it's listed, and confirm it transfers to the buyer</span></label>
+        <label><input type="checkbox" name="start-date"><span>Write down the date coverage starts and the number to call for repairs</span></label>
+      </fieldset>
+    </form>
+
+    <div class="cl-done" id="cl-done" hidden>
+      <span class="check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <div><b>All done. You're ready to compare plans.</b><p>Read each contract before you sign, and keep this list with your closing documents.</p></div>
+    </div>
+
+    <p class="cl-fine">Plans differ on coverage, limits, service fees and exclusions, so read each contract before you sign. A home warranty is a service contract, not homeowners insurance. GulfCloser is not a home warranty provider; offers come from independent partners.</p>
+
+    <div class="cl-cta no-print">
+      <p>Haven't taken the quiz yet? Get a checklist matched to your closing date.</p>
+      <a href="index.html#quiz" class="btn">Take the 60-second quiz
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 21L22 6l17 15M10 18v19h24V18M31 9v6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="21" width="10" height="10" rx="1" fill="#4FD1A0"/></svg>
+      <span class="brand-text"><span class="brand-name">Gulf<b>Closer</b></span><span class="brand-tag">Florida closings, made simpler.</span></span>
+    </a>
+    <ul class="footer-links" role="list">
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms &amp; Disclosures</a></li>
+      <li><a href="do-not-sell.html">Do Not Sell or Share My Info</a></li>
+    </ul>
+    <p class="disclosure">We are not a home warranty provider. Offers come from independent partners. A home warranty is a service contract, not insurance.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Google Analytics (same property as the home page). No personal data is sent.
+  var GA4_ID = "G-BDHN1E65WR";
+  if (GA4_ID) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", GA4_ID);
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID; document.head.appendChild(s);
+  }
+  function track(name, params){ try { if (window.gtag) window.gtag("event", name, params || {}); } catch(e){} }
+
+  // Checklist: progress is kept in this browser only (localStorage)
+  var KEY = "gc_checklist_v1";
+  var form = document.getElementById("cl-form");
+  var boxes = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  boxes.forEach(function(b){ b.checked = !!saved[b.name]; });
+
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    document.getElementById("cl-count").textContent = done + " of " + boxes.length + " done";
+    document.getElementById("cl-pct").textContent = pct + "%";
+    document.getElementById("cl-fill").style.width = pct + "%";
+    document.getElementById("cl-bar").setAttribute("aria-valuenow", pct);
+    document.getElementById("cl-done").hidden = done !== boxes.length;
+    return done;
+  }
+  function save(){
+    var data = {}; boxes.forEach(function(b){ if (b.checked) data[b.name] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+  }
+
+  form.addEventListener("change", function(e){
+    if (e.target.type !== "checkbox") return;
+    save();
+    var done = update();
+    if (e.target.checked) track("checklist_item_checked", { item: e.target.name });
+    if (done === boxes.length && e.target.checked) track("checklist_complete");
+  });
+  document.getElementById("cl-print").addEventListener("click", function(){ track("checklist_print"); window.print(); });
+  document.getElementById("cl-reset").addEventListener("click", function(){
+    if (!confirm("Clear all ticked items?")) return;
+    boxes.forEach(function(b){ b.checked = false; }); save(); update();
+  });
+
+  update();
+  track("checklist_open", { source: new URLSearchParams(location.search).get("utm_source") || "direct" });
+})();
+</script>
+</body>
+</html>

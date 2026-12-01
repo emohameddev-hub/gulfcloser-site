@@ -25,7 +25,7 @@
     var fbq=window.fbq=function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments);};
     if(!window._fbq) window._fbq=fbq; fbq.push=fbq; fbq.loaded=true; fbq.version="2.0"; fbq.queue=[];
     loadScript("https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init",CONFIG.metaPixelId); fbq("track","PageView");
+    fbq("set","autoConfig",false,CONFIG.metaPixelId); fbq("init",CONFIG.metaPixelId); fbq("track","PageView");
   }
   // track("quiz_start") / track("quiz_step",{step:3}) / track("generate_lead",{segment:"hot"})
   function track(name,params){

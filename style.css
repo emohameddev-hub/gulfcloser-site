@@ -93,7 +93,7 @@ button{font:inherit}
 /* ---------- Hero ---------- */
 .hero{position:relative;background:linear-gradient(180deg,var(--sky) 0%,#F6FAFD 100%);overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;left:-180px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(79,209,160,.18),rgba(79,209,160,0) 70%);z-index:-1}
-.hero-photo{position:relative;height:300px;background:url("images/hero.jpg") 55% 30%/cover no-repeat,#cfe6f7}
+.hero-photo{position:relative;height:300px;background:url("images/hero-mobile.jpg") 55% 30%/cover no-repeat,#cfe6f7}
 .hero-inner{position:relative;z-index:1;padding:28px 0 72px}
 .hero-copy{max-width:600px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:.82rem;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);margin-bottom:12px}
@@ -111,7 +111,7 @@ button{font:inherit}
 
 @media (min-width:960px){
   .hero{min-height:760px}
-  .hero-photo{position:absolute;inset:0 0 0 auto;width:57%;height:auto;background-position:58% center;border-bottom-left-radius:120px}
+  .hero-photo{position:absolute;inset:0 0 0 auto;width:57%;height:auto;background-position:58% center;border-bottom-left-radius:120px;background-image:url("images/hero.jpg")}
   .hero-photo::before{content:"";position:absolute;inset:0;border-bottom-left-radius:inherit;background:linear-gradient(90deg,rgba(238,245,251,.9) 0%,rgba(238,245,251,0) 22%)}
   .hero-inner{padding:26px 0 120px}
   .hero-copy{max-width:600px}
@@ -224,7 +224,7 @@ button{font:inherit}
 .band{padding:72px 0 0}
 @media (min-width:960px){.band{padding:104px 0 0}}
 .band-inner{display:grid;gap:0;align-items:stretch;background:var(--sky);border-radius:var(--r-xl);overflow:hidden}
-.band-photo{position:relative;min-height:240px;background:url("images/street.jpg") center 60%/cover no-repeat,#cfe6f7}
+.band-photo{position:relative;min-height:240px;background:url("images/street-sm.jpg") center 60%/cover no-repeat,#cfe6f7}
 .band-copy{padding:32px 24px 36px;display:grid;gap:14px;align-content:center}
 .band-copy h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800}
 .band-copy p{color:var(--navy);max-width:48ch}
@@ -237,7 +237,7 @@ button{font:inherit}
 .script.sun::after{background:var(--sun)}
 @media (min-width:860px){
   .band-inner{grid-template-columns:1fr 1.1fr}
-  .band-photo{min-height:420px}
+  .band-photo{min-height:420px;background-image:url("images/street.jpg")}
   .band-copy{padding:56px 56px}
 }
 
@@ -463,3 +463,9 @@ article.legal .box+p{margin-top:12px}
 .g-card p{color:var(--muted)!important;font-size:.95rem}
 .g-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--green);margin-top:4px}
 .g-more .ico{width:18px;height:18px}
+
+/* ---------- Performance ---------- */
+/* Below-the-fold photo: only load it once the band scrolls into view */
+.js .band-inner:not(.is-in) .band-photo{background-image:none}
+/* Reserve the quiz's space so nothing jumps when quiz.js renders the first question */
+.quiz-panel #app{min-height:230px}

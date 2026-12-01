@@ -223,6 +223,8 @@
     var finished=false;
     var done=function(){
       if(finished)return; finished=true;
+      // Lead captured: hide the header "Get your free checklist" button now and on later visits
+      if(!looksLikeBot){ try{localStorage.setItem("gc_submitted","1");}catch(x){} document.documentElement.classList.add("lead-done"); }
       if(looksLikeBot) track("bot_blocked");
       else track("generate_lead",{segment:seg, situation:ans.situ||"", close_timeframe:ans.close||""});
       // Hand the first name to the thank-you page (same tab only; nothing is stored long-term)

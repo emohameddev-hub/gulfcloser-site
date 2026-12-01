@@ -469,3 +469,6 @@ article.legal .box+p{margin-top:12px}
 .js .band-inner:not(.is-in) .band-photo{background-image:none}
 /* Reserve the quiz's space so nothing jumps when quiz.js renders the first question */
 .quiz-panel #app{min-height:230px}
+
+/* After the visitor submits the quiz, the header CTA is no longer needed */
+.lead-done .header-cta{display:none!important}

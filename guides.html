@@ -86,5 +86,13 @@
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-cta]");if(a)gtag("event","guide_cta_click",{cta:a.getAttribute("data-cta"),page:location.pathname});});})();
 </script>
+<!-- Meta Pixel (PageView only; skipped when the browser sends Global Privacy Control) -->
+<script>
+(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true)return;
+var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments);};if(!window._fbq)window._fbq=f;f.push=f;f.loaded=true;f.version="2.0";f.queue=[];
+var s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s);
+fbq("init",id);fbq("track","PageView");})();
+</script>
+<!-- /Meta Pixel -->
 </body>
 </html>

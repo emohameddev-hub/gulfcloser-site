@@ -184,5 +184,13 @@
   track("checklist_open", { source: new URLSearchParams(location.search).get("utm_source") || "direct" });
 })();
 </script>
+<!-- Meta Pixel (PageView only; skipped when the browser sends Global Privacy Control) -->
+<script>
+(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true)return;
+var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments);};if(!window._fbq)window._fbq=f;f.push=f;f.loaded=true;f.version="2.0";f.queue=[];
+var s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s);
+fbq("init",id);fbq("track","PageView");})();
+</script>
+<!-- /Meta Pixel -->
 </body>
 </html>

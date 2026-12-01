@@ -6,7 +6,7 @@
     endpoint: "https://hook.eu1.make.com/8dtz6oqu9fxuzwsb6s5mcfb3tw3bg26r", // Make scenario "GulfCloser — Quiz leads"
     thankYouUrl: "",                     // "" = show the thank-you inside the quiz card (or set a page URL to redirect)
     ga4Id: "G-BDHN1E65WR",                         // Google Analytics 4 Measurement ID, e.g. "G-XXXXXXXXXX" ("" = off)
-    metaPixelId: ""                      // Meta (Facebook) Pixel ID, e.g. "123456789012345" ("" = off)
+    metaPixelId: "1426979702791578"                   // Meta (Facebook) Pixel ID, e.g. "123456789012345" ("" = off)
   };
   var THANK_YOU_URL = CONFIG.thankYouUrl;
 

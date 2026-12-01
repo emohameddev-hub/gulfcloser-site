@@ -4,9 +4,40 @@
     brand: "GulfCloser",                 // your brand name
     privacyUrl: "privacy-policy.html",   // Privacy Policy page
     endpoint: "https://hook.eu1.make.com/8dtz6oqu9fxuzwsb6s5mcfb3tw3bg26r", // Make scenario "GulfCloser — Quiz leads"
-    thankYouUrl: ""                      // "" = show the thank-you inside the quiz card (or set a page URL to redirect)
+    thankYouUrl: "",                     // "" = show the thank-you inside the quiz card (or set a page URL to redirect)
+    ga4Id: "",                           // Google Analytics 4 Measurement ID, e.g. "G-XXXXXXXXXX" ("" = off)
+    metaPixelId: ""                      // Meta (Facebook) Pixel ID, e.g. "123456789012345" ("" = off)
   };
   var THANK_YOU_URL = CONFIG.thankYouUrl;
+
+  // ====== ANALYTICS ======
+  // Loads only when an ID is set above. No name, email or ZIP is ever sent to analytics.
+  // Meta Pixel is skipped for visitors whose browser sends Global Privacy Control (see do-not-sell.html).
+  var gpc = navigator.globalPrivacyControl === true;
+  function loadScript(src){var s=document.createElement("script"); s.async=true; s.src=src; document.head.appendChild(s);}
+  if(CONFIG.ga4Id){
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag("js",new Date()); window.gtag("config",CONFIG.ga4Id);
+    loadScript("https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(CONFIG.ga4Id));
+  }
+  if(CONFIG.metaPixelId && !gpc){
+    var fbq=window.fbq=function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments);};
+    if(!window._fbq) window._fbq=fbq; fbq.push=fbq; fbq.loaded=true; fbq.version="2.0"; fbq.queue=[];
+    loadScript("https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init",CONFIG.metaPixelId); fbq("track","PageView");
+  }
+  // track("quiz_start") / track("quiz_step",{step:3}) / track("generate_lead",{segment:"hot"})
+  function track(name,params){
+    params=params||{};
+    try{ if(window.gtag && CONFIG.ga4Id) window.gtag("event",name,params); }catch(x){}
+    try{
+      if(window.fbq && CONFIG.metaPixelId && !gpc){
+        if(name==="generate_lead") window.fbq("track","Lead",{content_category:params.segment||""});
+        else window.fbq("trackCustom",name,params);
+      }
+    }catch(x){}
+  }
 
   var IC = {
     cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
@@ -179,6 +210,7 @@
     var finished=false;
     var done=function(){
       if(finished)return; finished=true;
+      track("generate_lead",{segment:seg, situation:ans.situ||"", close_timeframe:ans.close||""});
       // Hand the first name to the thank-you page (same tab only; nothing is stored long-term)
       try{sessionStorage.setItem("gc_lead",JSON.stringify({name:ans.name,seg:seg}));}catch(x){}
       if(THANK_YOU_URL){ location.href=THANK_YOU_URL; }
@@ -219,7 +251,11 @@
     settle(h);
   }
 
-  function next(){step++; if(step<total) render(true);}
+  function next(){
+    if(step===0) track("quiz_start");
+    step++;
+    if(step<total){ track("quiz_step",{step:step+1}); render(true); }
+  }
   back.addEventListener("click",function(){if(step>0){step--; render(true);}});
 
   // "Start the quiz" links elsewhere on the page

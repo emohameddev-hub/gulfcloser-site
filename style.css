@@ -32,12 +32,16 @@ button{font:inherit}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- Brand ---------- */
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none}
-.brand-mark{width:44px;height:44px}
-.brand-text{display:grid;line-height:1.1}
-.brand-name{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
-.brand-name b{color:var(--green);font-weight:800}
-.brand-tag{font-size:.72rem;font-weight:700;color:var(--navy-2)}
+.brand{display:inline-flex;align-items:center;gap:12px;color:var(--navy);text-decoration:none}
+.brand-mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 4px 10px rgba(15,45,82,.18))}
+.bm-bg{fill:var(--navy)}
+.bm-roof{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bm-wave{fill:none;stroke:var(--green-l);stroke-width:2.4;stroke-linecap:round}
+.bm-sun{fill:var(--sun)}
+.brand-text{display:grid;gap:3px;line-height:1}
+.brand-name{font-weight:800;font-size:1.34rem;letter-spacing:-.03em}
+.brand-name b{color:var(--green);font-weight:500;letter-spacing:-.02em}
+.brand-tag{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transition:box-shadow .25s ease}
@@ -320,6 +324,8 @@ button{font:inherit}
 .site-footer .brand{color:#fff}
 .site-footer .brand-name b{color:var(--green-l)}
 .site-footer .brand-tag{color:#C9D6E6}
+.site-footer .bm-bg{fill:#173E6E}
+.site-footer .brand-mark{filter:none}
 .footer-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#fff;font-weight:600;text-decoration:none;border-radius:8px}
 .footer-links a:hover{text-decoration:underline}

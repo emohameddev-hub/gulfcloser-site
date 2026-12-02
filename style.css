@@ -457,6 +457,12 @@ article.legal .box+p{margin-top:12px}
 .g-table thead th{background:var(--navy);color:#fff;font-weight:700}
 .g-table tbody th{color:var(--navy);font-weight:700;background:var(--sky);width:24%}
 .g-table tr:last-child th,.g-table tr:last-child td{border-bottom:0}
+.g-photo{margin:0 0 22px}
+.g-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-lg);background:var(--sky-2)}
+.g-photo figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}
+.g-fig{margin:18px 0 8px;background:var(--sky);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 14px}
+.g-fig svg{display:block;width:100%;max-width:500px;height:auto;margin:0 auto}
+.g-fig figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
 .g-cards{list-style:none;padding:0!important;margin:8px 0 0;display:grid!important;gap:14px!important}
 @media (min-width:700px){.g-cards{grid-template-columns:1fr 1fr}}
 .g-card a{display:grid;gap:6px;height:100%;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);text-decoration:none;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}

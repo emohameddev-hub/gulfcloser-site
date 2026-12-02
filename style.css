@@ -93,14 +93,15 @@ button{font:inherit}
 /* ---------- Hero ---------- */
 .hero{position:relative;background:linear-gradient(180deg,var(--sky) 0%,#F6FAFD 100%);overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;left:-180px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(79,209,160,.18),rgba(79,209,160,0) 70%);z-index:-1}
-.hero-photo{position:relative;height:190px;background:url("images/hero-mobile.jpg") 55% 30%/cover no-repeat,#cfe6f7}
+.hero-photo{position:relative;height:160px;background:url("images/hero-mobile.jpg") 55% 30%/cover no-repeat,#cfe6f7}
 @media (min-width:600px){.hero-photo{height:300px}}
-.hero-inner{position:relative;z-index:1;padding-top:20px;padding-bottom:72px}
+.hero-inner{position:relative;z-index:1;padding-top:16px;padding-bottom:72px}
+@media (min-width:600px){.hero-inner{padding-top:28px}}
 .hero-copy{max-width:600px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:.82rem;font-weight:700;color:var(--navy);box-shadow:var(--shadow-sm);margin-bottom:12px}
 .badge .dot{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center}
 .badge .dot .ico{width:14px;height:14px;stroke-width:2.6}
-.hero h1{font-size:clamp(2.1rem,4.2vw,2.75rem);font-weight:800;line-height:1.06;margin-bottom:12px}
+.hero h1{font-size:clamp(1.85rem,4.2vw,2.75rem);font-weight:800;line-height:1.06;margin-bottom:12px}
 .hero h1 .accent{display:block;color:var(--green)}
 .hero .lead{font-size:clamp(1rem,2vw,1.12rem);color:var(--navy);max-width:46ch;margin-bottom:16px}
 .hero .lead strong{font-weight:800}

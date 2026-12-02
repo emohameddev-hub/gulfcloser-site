@@ -467,6 +467,7 @@ article.legal .box+p{margin-top:12px}
 @media (min-width:700px){.g-cards{grid-template-columns:1fr 1fr}}
 .g-card a{display:grid;gap:6px;height:100%;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);text-decoration:none;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
 .g-card a:hover{border-color:var(--green);box-shadow:var(--shadow-sm)}
+.g-card-img{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-20px -20px 8px;border-radius:calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;background:var(--sky-2)}
 .g-card .eyebrow{margin:0}
 .g-card h2{margin:0!important;font-size:1.15rem!important;color:var(--navy)}
 .g-card p{color:var(--muted)!important;font-size:.95rem}

@@ -137,7 +137,14 @@
 (function(){
   // Google Analytics (same property as the home page). No personal data is sent.
   var GA4_ID = "G-BDHN1E65WR";
-  if (GA4_ID) {
+  // Our own visits (localhost, or a browser opened once with ?internal=1) are not tracked. ?internal=0 undoes it.
+  try {
+    if (/[?&]internal=1\b/.test(location.search)) localStorage.setItem("gc_internal", "1");
+    if (/[?&]internal=0\b/.test(location.search)) localStorage.removeItem("gc_internal");
+  } catch(e){}
+  window.gcInternal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  try { if (localStorage.getItem("gc_internal") === "1") window.gcInternal = true; } catch(e){}
+  if (GA4_ID && !window.gcInternal) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
     window.gtag("js", new Date()); window.gtag("config", GA4_ID);
@@ -188,7 +195,7 @@
 </script>
 <!-- Meta Pixel (PageView only; skipped when the browser sends Global Privacy Control) -->
 <script>
-(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true)return;
+(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true||window.gcInternal)return;
 var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments);};if(!window._fbq)window._fbq=f;f.push=f;f.loaded=true;f.version="2.0";f.queue=[];
 var s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s);
 fbq("set","autoConfig",false,id);fbq("init",id);fbq("track","PageView");})();

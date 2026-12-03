@@ -109,13 +109,13 @@
   </div>
 </footer>
 <script>
-(function(){var id="G-BDHN1E65WR";window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id);
+(function(){var q=location.search;try{if(/[?&]internal=1\b/.test(q))localStorage.setItem("gc_internal","1");if(/[?&]internal=0\b/.test(q))localStorage.removeItem("gc_internal");}catch(e){}window.gcInternal=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);try{if(localStorage.getItem("gc_internal")==="1")window.gcInternal=true;}catch(e){}if(window.gcInternal)return;var id="G-BDHN1E65WR";window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id);
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-cta]");if(a)gtag("event","guide_cta_click",{cta:a.getAttribute("data-cta"),page:location.pathname});});})();
 </script>
 <!-- Meta Pixel (PageView only; skipped when the browser sends Global Privacy Control) -->
 <script>
-(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true)return;
+(function(){var id="1426979702791578";if(navigator.globalPrivacyControl===true||window.gcInternal)return;
 var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments);};if(!window._fbq)window._fbq=f;f.push=f;f.loaded=true;f.version="2.0";f.queue=[];
 var s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(s);
 fbq("set","autoConfig",false,id);fbq("init",id);fbq("track","PageView");})();

@@ -14,14 +14,21 @@
   // Loads only when an ID is set above. No name, email or ZIP is ever sent to analytics.
   // Meta Pixel is skipped for visitors whose browser sends Global Privacy Control (see do-not-sell.html).
   var gpc = navigator.globalPrivacyControl === true;
+  // Our own visits (localhost, or a browser opened once with ?internal=1) are not tracked. ?internal=0 undoes it.
+  var internal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  try{
+    if(/[?&]internal=1\b/.test(location.search)) localStorage.setItem("gc_internal","1");
+    if(/[?&]internal=0\b/.test(location.search)) localStorage.removeItem("gc_internal");
+    if(localStorage.getItem("gc_internal")==="1") internal = true;
+  }catch(x){}
   function loadScript(src){var s=document.createElement("script"); s.async=true; s.src=src; document.head.appendChild(s);}
-  if(CONFIG.ga4Id){
+  if(CONFIG.ga4Id && !internal){
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){window.dataLayer.push(arguments);};
     window.gtag("js",new Date()); window.gtag("config",CONFIG.ga4Id);
     loadScript("https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(CONFIG.ga4Id));
   }
-  if(CONFIG.metaPixelId && !gpc){
+  if(CONFIG.metaPixelId && !gpc && !internal){
     var fbq=window.fbq=function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments);};
     if(!window._fbq) window._fbq=fbq; fbq.push=fbq; fbq.loaded=true; fbq.version="2.0"; fbq.queue=[];
     loadScript("https://connect.facebook.net/en_US/fbevents.js");

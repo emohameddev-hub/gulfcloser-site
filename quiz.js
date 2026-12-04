@@ -310,5 +310,20 @@
     Array.prototype.forEach.call(reveals,function(n){io.observe(n);});
   }
 
+  // Count key numbers up when they scroll into view
+  var counters=document.querySelectorAll("[data-count]");
+  if(!reduceMotion && counters.length && ("IntersectionObserver" in window)){
+    var countUp=function(el){
+      var end=+el.getAttribute("data-count"), t0=null, dur=1200;
+      var step=function(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    var co=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); co.unobserve(en.target); } });
+    },{threshold:0.6});
+    Array.prototype.forEach.call(counters,function(n){ n.textContent="0"; co.observe(n); });
+  }
+
   render(false);
 })();
+

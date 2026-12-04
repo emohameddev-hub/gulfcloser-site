@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -53,7 +53,7 @@
 
     <p class="g-lead">A home warranty has two prices: what you pay for the plan, and what you pay each time a technician comes out. Here's what both usually cost in Florida, what pushes the price up, and how to pay less.</p>
 
-    <div class="g-box"><b>In short:</b> most Florida plans cost about <strong>$40 to $85 a month</strong>, or roughly <strong>$450 to $1,000 a year</strong>, plus a <strong>service fee of about $65 to $150</strong> per visit. Add-ons like a pool or an extra A/C unit cost more. Get two or three written quotes, because prices change by company, by plan and by home.</div>
+    <div class="g-box"><b>In short:</b> most Florida plans cost about <strong>$40 to $85 a month</strong>, or roughly <strong>$450 to $1,000 a year</strong>, plus a <strong>service fee of about $65 to $150</strong> per visit. Add-ons like a pool or an extra A/C unit cost more. Try the <a href="#calculator">calculator below</a> for your home, and get two or three written quotes, because prices change by company, by plan and by home.</div>
 
     <h2>Typical prices in Florida</h2>
     <div class="g-table-wrap" role="region" aria-label="Typical Florida home warranty prices" tabindex="0"><table class="g-table">
@@ -70,6 +70,62 @@
     </table></div>
     <p>These are typical ranges from public cost guides, not quotes. Your real price comes from the company, after it knows your ZIP code, home size and the coverage you pick.</p>
 
+    <section class="calc" id="calculator" aria-labelledby="calc-h" hidden>
+      <div class="calc-head"><span class="calc-kicker">Free tool</span><h2 id="calc-h">Florida home warranty cost calculator</h2><p>Pick your home and plan to see a typical price range, and whether a plan is likely worth it for you.</p></div>
+      <div class="calc-grid">
+        <form class="calc-form" id="calc-form" novalidate>
+          <fieldset class="seg"><legend>Home type</legend>
+            <label><input type="radio" name="type" value="house" checked><span>House</span></label>
+            <label><input type="radio" name="type" value="condo"><span>Condo / townhome</span></label>
+            <label><input type="radio" name="type" value="mobile"><span>Mobile home</span></label>
+          </fieldset>
+          <fieldset class="seg"><legend>Plan</legend>
+            <label><input type="radio" name="plan" value="appl"><span>Appliances</span></label>
+            <label><input type="radio" name="plan" value="sys"><span>Systems</span></label>
+            <label><input type="radio" name="plan" value="both" checked><span>Both</span></label>
+          </fieldset>
+          <fieldset class="seg"><legend>Home size</legend>
+            <label><input type="radio" name="size" value="std" checked><span>Under 5,000 sq ft</span></label>
+            <label><input type="radio" name="size" value="big"><span>5,000+ sq ft</span></label>
+          </fieldset>
+          <div class="calc-two">
+            <div class="calc-sel"><label for="c-ac">A/C age</label><select id="c-ac" name="ac"><option value="0">0–5 years</option><option value="1" selected>6–10 years</option><option value="2">11–15 years</option><option value="3">16+ years</option></select></div>
+            <div class="calc-sel"><label for="c-wh">Water heater age</label><select id="c-wh" name="wh"><option value="0">0–5 years</option><option value="1" selected>6–10 years</option><option value="2">11+ years</option></select></div>
+          </div>
+          <fieldset class="chips"><legend>Add-ons</legend>
+            <label><input type="checkbox" name="addon" value="pool"><span>Pool or spa</span></label>
+            <label><input type="checkbox" name="addon" value="ac2"><span>Extra A/C unit</span></label>
+            <label><input type="checkbox" name="addon" value="well"><span>Well pump or septic</span></label>
+          </fieldset>
+          <fieldset class="seg"><legend>Service fee per visit</legend>
+            <label><input type="radio" name="fee" value="75"><span>$75</span></label>
+            <label><input type="radio" name="fee" value="100" checked><span>$100</span></label>
+            <label><input type="radio" name="fee" value="125"><span>$125</span></label>
+          </fieldset>
+          <fieldset class="seg"><legend>Could you pay a $1,500 surprise repair today?</legend>
+            <label><input type="radio" name="cushion" value="yes" checked><span>Yes</span></label>
+            <label><input type="radio" name="cushion" value="no"><span>Not easily</span></label>
+          </fieldset>
+          <a class="co-mini" href="#co-res" aria-hidden="true" tabindex="-1"><span>Estimated total</span><b id="co-mini-tot"></b><em id="co-mini-v"></em></a>
+        </form>
+        <div class="calc-out" id="co-res" aria-live="polite">
+          <p class="co-label">Typical plan price</p>
+          <p class="co-big"><span id="co-mo">$52–$85</span><small>/month</small></p>
+          <dl class="co-list">
+            <div><dt>Plan per year</dt><dd id="co-yr">$620–$1,020</dd></div>
+            <div><dt>Service fees <span class="co-sub" id="co-visits"></span></dt><dd id="co-fees"></dd></div>
+            <div class="tot"><dt>Estimated total per year</dt><dd id="co-tot"></dd></div>
+          </dl>
+          <div class="co-meter mid">
+            <div class="co-meter-top"><span>Worth it for you?</span><b id="co-verdict"></b></div>
+            <div class="co-bar"><i id="co-fill"></i></div>
+            <p id="co-why"></p>
+          </div>
+          <a href="/#quiz" class="btn" data-cta="calc-quiz">Get your free checklist <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="co-fine">An estimate from typical Florida price ranges, not a quote. Real prices depend on the company, your ZIP code and the coverage you choose.</p>
+        </div>
+      </div>
+    </section>
     <h2>What changes the price</h2>
     <ul>
       <li><strong>The plan level.</strong> Systems-only or appliances-only plans cost less than a plan that covers both.</li>
@@ -133,5 +189,6 @@ var s=document.createElement("script");s.async=true;s.src="https://connect.faceb
 fbq("set","autoConfig",false,id);fbq("init",id);fbq("track","PageView");})();
 </script>
 <!-- /Meta Pixel -->
+<script src="calc.js?v=1" defer></script>
 </body>
 </html>

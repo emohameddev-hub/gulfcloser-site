@@ -432,6 +432,7 @@ article.legal .box+p{margin-top:12px}
 .g-meta{font-size:.85rem;color:var(--muted);margin:0 0 22px}
 .g-lead{font-size:1.12rem;line-height:1.65;color:var(--navy);margin:0 0 20px}
 .g-wrap h2{font-size:clamp(1.25rem,3vw,1.5rem);font-weight:800;margin:34px 0 10px}
+.g-wrap h3{font-size:1.1rem;font-weight:700;margin:22px 0 6px}
 .g-wrap p{line-height:1.7;color:#22395A}
 .g-wrap p+p{margin-top:12px}
 .g-wrap ul,.g-wrap ol{margin:8px 0 0;padding-left:22px;display:grid;gap:8px;line-height:1.65;color:#22395A}

@@ -65,15 +65,13 @@
     {k:"situ", ic:"key", t:"Are you buying or selling a home?", o:["I’m buying a home","I’m selling a home","I’m doing both","Just researching"]},
     {k:"close", ic:"cal", t:"When do you expect to close?", h:"An estimate is fine.", o:["Within 30 days","1–3 months","3+ months","Not sure yet"], two:true},
     {k:"type", ic:"home", t:"What type of home is it?", o:["Single-family","Condo","Townhome","Mobile or manufactured"], two:true},
-    {k:"age", ic:"cal", t:"How old is the home?", h:"Older homes often have different coverage needs.", o:["Under 10 years","10–24 years","25–49 years","50+ years"], two:true},
     {k:"cover", ic:"wrench", t:"What matters most to cover?", o:["AC and heating","Plumbing and electrical","Appliances","Everything I can"]},
-    {k:"agent", ic:"user", t:"Are you working with a real estate agent?", o:["Yes","No","Not yet"]},
     {k:"zip", ic:"pin", t:"What’s your Florida ZIP code?", zip:true},
     {k:"contact", ic:"mail", t:"Where should we send your results?", contact:true}
   ];
 
   var total=Q.length, step=0, ans={}, busy=false;
-  // Anti-spam: a real person takes several seconds to answer 8 questions and type a name and email
+  // Anti-spam: a real person takes several seconds to answer 6 questions and type a name and email
   var FORM_KEY="gc-quiz-7k2v";   // must match the filter in the Make scenario
   var MIN_MS=6000;               // faster than this from first answer to submit = treated as a bot
   var startedAt=0;
@@ -218,8 +216,8 @@
     var seg=segment();
     var payload={
       email:ans.email, first_name:ans.name, zip:ans.zip, state:"FL", segment:seg,
-      tags:[seg,"state:FL","situ:"+ans.situ,"close:"+ans.close,"home:"+ans.type,"age:"+ans.age,"cover:"+ans.cover,"agent:"+ans.agent],
-      answers:{situ:ans.situ,close:ans.close,type:ans.type,age:ans.age,cover:ans.cover,agent:ans.agent},
+      tags:[seg,"state:FL","situ:"+ans.situ,"close:"+ans.close,"home:"+ans.type,"cover:"+ans.cover],
+      answers:{situ:ans.situ,close:ans.close,type:ans.type,cover:ans.cover},
       consent:{given:true,text:"Agreed to emails and offers from "+CONFIG.brand+" and marketing partners",timestamp:new Date().toISOString(),page:location.href},
       utm:utm(),
       trustedform_cert:(document.querySelector('input[name="xxTrustedFormCertUrl"]')||{}).value||"",
